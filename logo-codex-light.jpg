@@ -1,0 +1,22 @@
+=== QualPack V23 — Notes de version ===
+
+V23 résout les deux problèmes résiduels des versions précédentes :
+
+CORRECTIONS APPORTÉES :
+-----------------------
+
+1. Import Excel (ADMIN) — était cassé en V22
+   - La librairie xlsx.full.min.js était un stub de 25 Ko (non fonctionnel).
+     Remplacée par la vraie librairie SheetJS 881 Ko issue de V20.
+   - Les URL CDN de fallback étaient incorrectes (manquait /libs/ dans le chemin).
+     Corrigées pour pointer vers les bonnes URLs Cloudflare.
+
+2. Export PDF Pesées / Détecteur / Dashboard — était cassé en V20 et V22
+   - La librairie jspdf.umd.min.js était un wrapper custom incomplet de 35 Ko.
+     Remplacée par la vraie librairie jsPDF 2.5.1 (356 Ko) issue de V20.
+   - Les fonctions genPDF(), genPDFdet() et genDashboardPDF() cherchaient
+     window.jspdf (minuscule) alors que la vraie librairie s'expose en
+     window.jsPDF (majuscule). Toutes les fonctions utilisent désormais :
+     window.jspdf || (typeof jsPDF !== 'undefined' ? { jsPDF } : null)
+
+BASE : V22 intégrale (toutes les fonctionnalités V22 conservées à l'identique)
